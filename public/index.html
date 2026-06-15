@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Screensaver</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage" aria-live="polite">
+        <div class="stars"></div>
+        <div class="agent-card">
+          <div class="eyebrow">Agent Screensaver</div>
+          <h1 id="stateTitle">Waiting</h1>
+          <p id="stateMessage">Waiting for an agent to start cooking.</p>
+          <div class="gif-frame">
+            <img id="mainGif" alt="Current agent screensaver GIF" />
+          </div>
+          <div class="status-row">
+            <span id="sourcePill" class="pill">agent-screensaver</span>
+            <span id="updatedPill" class="pill muted">ready</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div>
+          <p class="label">Debug / GIF Settings</p>
+          <h2>The install lives in Claude and Codex.</h2>
+          <p class="subcopy">Use this page only to verify hooks, capture clips, and choose the local GIF.</p>
+        </div>
+
+        <div class="controls">
+          <button data-state="thinking">Thinking</button>
+          <button data-state="working">Working</button>
+          <button data-state="blocked">Blocked</button>
+          <button data-state="success">Success</button>
+          <button data-state="failed">Failed</button>
+          <button data-state="idle">Idle</button>
+        </div>
+
+        <label class="upload">
+          <span>Upload custom GIF</span>
+          <input id="gifUpload" type="file" accept="image/gif" />
+        </label>
+
+        <div class="select-wrap">
+          <label for="gifSelect">Current GIF</label>
+          <select id="gifSelect"></select>
+        </div>
+
+        <div class="select-wrap">
+          <label for="modeSelect">Terminal Mode</label>
+          <select id="modeSelect">
+            <option value="compact">Compact one-line ticker</option>
+            <option value="full">Full Nyan proof mode</option>
+          </select>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-head">
+            <span>Timeline</span>
+            <button id="copyUrl" class="ghost">Copy URL</button>
+          </div>
+          <ol id="timeline"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+out/**
+node_modules/**
+.git/**
+.vscode/**
+.DS_Store
+npm-debug.log*
+*.vsix

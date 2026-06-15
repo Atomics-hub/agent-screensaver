@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-screensaver hook codex",
+            "statusMessage": "Starting Agent Screensaver"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-screensaver hook codex",
+            "statusMessage": "Agent Screensaver: tool running"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-screensaver hook codex",
+            "statusMessage": "Agent Screensaver: waiting on you"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "agent-screensaver hook codex",
+            "statusMessage": "Agent Screensaver: complete"
+          }
+        ]
+      }
+    ]
+  }
+}

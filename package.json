@@ -1,0 +1,91 @@
+{
+  "name": "agent-screensaver",
+  "version": "0.1.0",
+  "description": "Make Claude/Codex waiting stupidly fun with terminal Nyan Cat and custom GIFs while your agent works.",
+  "type": "module",
+  "publisher": "tomryan",
+  "displayName": "Agent Screensaver",
+  "homepage": "https://github.com/Atomics-hub/agent-screensaver#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Atomics-hub/agent-screensaver.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Atomics-hub/agent-screensaver/issues"
+  },
+  "engines": {
+    "node": ">=18",
+    "vscode": "^1.80.0"
+  },
+  "main": "./vscode/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:agentScreensaver.openPanel",
+    "onCommand:agentScreensaver.startServer",
+    "onCommand:agentScreensaver.testWorking",
+    "onCommand:agentScreensaver.testSuccess"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentScreensaver.openPanel",
+        "title": "Agent Screensaver: Open Debug Panel"
+      },
+      {
+        "command": "agentScreensaver.startServer",
+        "title": "Agent Screensaver: Start Local Sidecar"
+      },
+      {
+        "command": "agentScreensaver.testWorking",
+        "title": "Agent Screensaver: Test Working"
+      },
+      {
+        "command": "agentScreensaver.testSuccess",
+        "title": "Agent Screensaver: Test Success"
+      }
+    ],
+    "configuration": {
+      "title": "Agent Screensaver",
+      "properties": {
+        "agentScreensaver.port": {
+          "type": "number",
+          "default": 4555,
+          "description": "Local Agent Screensaver sidecar port."
+        },
+        "agentScreensaver.autoOpenPanel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the Agent Screensaver debug panel automatically when VS Code starts."
+        }
+      }
+    }
+  },
+  "bin": {
+    "agent-screensaver": "./bin/agent-screensaver.js"
+  },
+  "scripts": {
+    "start": "node ./bin/agent-screensaver.js start --open",
+    "dev": "node ./bin/agent-screensaver.js start --open --port 4555",
+    "smoke": "node ./bin/agent-screensaver.js smoke",
+    "record-demo": "bash ./scripts/record-demo.sh",
+    "record-cli-proof": "bash ./scripts/record-cli-proof.sh",
+    "record-wrapper-matrix": "bash ./scripts/record-wrapper-matrix.sh",
+    "record-vscode-proof": "bash ./scripts/record-vscode-proof.sh",
+    "package:vsix": "npx @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "agent",
+    "hooks",
+    "gif",
+    "screensaver"
+  ],
+  "author": "Tom Ryan",
+  "license": "MIT"
+}
